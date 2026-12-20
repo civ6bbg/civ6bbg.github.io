@@ -1043,7 +1043,8 @@ def get_improvements(db_path):
                            AirSlots, DefenseModifier, GrantFortification, MinimumAppeal, Coast,
                            YieldFromAppeal, YieldFromAppealPercent, WeaponSlots, ReligiousUnitHealRate, Appeal,
                            OnePerCity, ValidAdjacentTerrainAmount, Domain, AdjacentSeaResource,
-                           RequiresAdjacentBonusOrLuxury, Workable, AdjacentToLand, Removable, OnlyOpenBorders
+                           RequiresAdjacentBonusOrLuxury, Workable, AdjacentToLand, Removable, OnlyOpenBorders,
+                           TilesRequired
                     FROM Improvements imp
                     WHERE RemoveOnEntry = 0 AND ImprovementType != 'IMPROVEMENT_LIME_THULE_WHALESPERM'
                 """)
@@ -1082,6 +1083,7 @@ def get_improvements(db_path):
             'AdjacentToLand': row[28],
             'Removable': row[29],
             'OnlyOpenBorders': row[30],
+            'TilesRequired': row[31],
         }
         crsr.execute(f"""SELECT ImprovementType, YieldType, YieldChange FROM Improvement_YieldChanges
                         WHERE ImprovementType = '{row[0]}'""")

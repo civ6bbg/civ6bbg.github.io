@@ -40,7 +40,8 @@ def get_improvements_html_file(bbg_version, lang, pages_list):
                             pillage_text = pillage_text.replace('{2_AwardText}', str(imp['PlunderAmount']))
                         p(pillage_text, style="text-align:left", cls='civ-ability-desc')
                     if imp['Housing'] > 0:
-                        p(f'+{imp["Housing"]} [ICON_HOUSING] {get_loc(locs_data, "LOC_HUD_CITY_HOUSING")}',
+                        housing = imp['Housing'] / (imp['TilesRequired'] or 1)
+                        p(f'+{housing:g} [ICON_HOUSING] {get_loc(locs_data, "LOC_HUD_CITY_HOUSING")}',
                           style="text-align:left",
                           cls='civ-ability-desc')
                     # if imp['SameAdjacentValid'] == 0:
